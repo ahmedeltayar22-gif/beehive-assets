@@ -38,8 +38,8 @@ try{if(!D.getElementById('bh-css')){const s=D.createElement('style');s.id='bh-cs
 R.classList.add('bh-on');const H=D.createElement('div');H.className='bh bhh';H.dir='rtl';H.innerHTML='<div class="js bhb">'+SHELL.head+'</div>';app.prepend(H);cart(H);const F=D.createElement('div');F.className='bh bhf';F.dir='rtl';F.innerHTML='<div class="js bhb">'+SHELL.foot+'</div>';app.append(F);
 if(x){R.classList.add('bh-toy');const m=wrap(x.html,'p-'+x.k);m.querySelector('.bc .buy').disabled=true;slot.append(m);toys();feel();near(m)}else R.classList.remove('bh-w')}catch(e){clean();now=id;R.classList.remove('bh-w');console.warn('bh layer off',e);return}}
 if(!now||!DATA[now])return;const bc=D.querySelector('.bh .bc'),box=find(now);if(!bc||bc.dataset.on)return;const f=box&&box.querySelector('.product-form');
-const ready=f&&!f.querySelector('.s-skeleton-button')&&f.querySelector('salla-add-product-button button')&&f.querySelector('select[name^="options"]');
-if(ready){bc.dataset.on=1;let ok=0;try{ok=f.querySelectorAll('select[name^="options"]').length===1&&wire(bc,box)}catch(e){console.warn('bh card off',e)}R.classList.remove('bh-w');if(!ok)R.classList.add('bh-native')}else if(Date.now()-t0>9000){bc.dataset.on=1;R.classList.remove('bh-w');R.classList.add('bh-native')}};
+const nat=()=>{R.classList.add('bh-native');D.querySelectorAll('.bh a[href="#book"],.bh .sb').forEach(a=>a.onclick=e=>{e.preventDefault();box.scrollIntoView({block:'start'})})};const ready=f&&!f.querySelector('.s-skeleton-button')&&f.querySelector('salla-add-product-button button')&&f.querySelector('select[name^="options"]');
+if(ready){bc.dataset.on=1;let ok=0;try{ok=f.querySelectorAll('select[name^="options"]').length===1&&wire(bc,box)}catch(e){console.warn('bh card off',e)}R.classList.remove('bh-w');if(!ok)nat()}else if(Date.now()-t0>9000){bc.dataset.on=1;R.classList.remove('bh-w');nat()}};
 setInterval(run,1000);
 const toys=()=>{/* Prepared by Ahmed Mostafa El-Tayar · Performance Marketing & Growth
    «بإصبعك»: محرك واحد لكل المنتجات. tap تلوين أجزاء · draw رسم حر · fill تعبئة بالخيوط · candle · dip · blob · bq */
