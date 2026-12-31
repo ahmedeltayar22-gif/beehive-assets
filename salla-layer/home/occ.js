@@ -6,7 +6,7 @@ const kind=u=>{if(u.origin!==location.origin)return;const p=(decodeURI(u.pathnam
 const code=k=>C[k]=C[k]||fetch(U+k+'.js').then(r=>r.ok?r.text():Promise.reject(r.status)).catch(e=>{delete C[k];throw e});
 const until=(f,ms)=>new Promise((y,x)=>{const t=Date.now(),i=()=>{let v;try{v=f()}catch(e){}v?y(v):Date.now()-t>ms?x('وقت'):setTimeout(i,30)};i()});
 let cur=kind(new URL(location.href));
-const go=async(u,push)=>{const k=kind(u),me=++n,r=window.__TSR_ROUTER__;X.classList.add('bhz-nav');try{const js=/^p\d/.test(k)?0:await code(k);if(me!==n)return;/* من صفحة منتج: سلة تعيد رسمها، فنخفي لحظة الرسم فقط */if(!window.__bhLeave)X.classList.add('bhz-cut');if(push)r.history.push(u.pathname+u.search+u.hash);cur=k;
+const go=async(u,push)=>{const k=kind(u),me=++n,r=window.__TSR_ROUTER__;X.classList.add('bhz-nav');try{const js=/^p\d/.test(k)?0:await code(k);if(me!==n)return;/* نسخة قديمة من ملف محفوظة عند المتصفح: نفتح الرابط عادي */if(js&&!js.includes('window.__bhLeave=()')||D.querySelector('.bhz-m')&&!window.__bhLeave)throw'نسخة قديمة';/* من صفحة منتج: سلة تعيد رسمها، فنخفي لحظة الرسم فقط */if(!window.__bhLeave)X.classList.add('bhz-cut');if(push)r.history.push(u.pathname+u.search+u.hash);cur=k;
 await until(()=>kind(new URL(location.href))===k,4000);
 if(js){if(me!==n)return;window.__bhLeave&&window.__bhLeave();window.__bhHome=0;const s=D.createElement('script');s.textContent=js;D.head.append(s);s.remove()}
 else{const id=k.slice(1);await until(()=>r.state.status==='idle'&&D.querySelector('[id^="product-'+id+'"]')&&X.classList.contains('bh-on')&&!X.classList.contains('bh-w')&&(!X.classList.contains('bh-toy')||D.querySelector('.bh .khero')),6000).catch(()=>{});if(me!==n)return;window.__bhLeave&&window.__bhLeave()}
