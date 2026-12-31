@@ -1,3 +1,22 @@
+/* التنقل بدون تحميل من جديد: الصفحة الحالية تبقى ظاهرة لحد ما تجهز اللي بعدها، فشكل سلة القديم ما يطلع بينهم.
+   راوتر سلة نفسه هو اللي ينقل، فزياراتها ومشاهداتها تتسجل كالعادة. أي عطل = فتح الرابط عادي. */
+(()=>{if(window.__bhNav)return;const D=document,X=D.documentElement,C={},U='https://raw.githubusercontent.com/ahmedeltayar22-gif/beehive-assets/refs/heads/claude/project-thread-vn741e/salla-layer/home/';let n=0;
+const st=D.createElement('style');st.textContent='.bhz-nav :is(.bhh,.bhf){display:none!important}.bhz-cut .app-inner{visibility:hidden!important}.bhz-nav body::before{content:"";position:fixed;z-index:99999;inset:0 0 auto;height:3px;background:#E3B038;transform-origin:right;animation:bhnav 2.5s cubic-bezier(.1,.7,.3,1) both}@keyframes bhnav{from{transform:scaleX(0)}to{transform:scaleX(.92)}}';D.head.append(st);
+const kind=u=>{if(u.origin!==location.origin)return;const p=(decodeURI(u.pathname).match(/\/p(\d+)\/?$/)||[])[1];if(p)return'p'+p;if(/^\/(ar\/?)?$/.test(u.pathname)){const b=u.searchParams.get('bhp');return/^(visit|exp|studio|occ|corp|school|rent)$/.test(b)?b:'home'}};
+const code=k=>C[k]=C[k]||fetch(U+k+'.js').then(r=>r.ok?r.text():Promise.reject(r.status)).catch(e=>{delete C[k];throw e});
+const until=(f,ms)=>new Promise((y,x)=>{const t=Date.now(),i=()=>{let v;try{v=f()}catch(e){}v?y(v):Date.now()-t>ms?x('وقت'):setTimeout(i,30)};i()});
+let cur=kind(new URL(location.href));
+const go=async(u,push)=>{const k=kind(u),me=++n,r=window.__TSR_ROUTER__;X.classList.add('bhz-nav');try{const js=/^p\d/.test(k)?0:await code(k);if(me!==n)return;/* من صفحة منتج: سلة تعيد رسمها، فنخفي لحظة الرسم فقط */if(!window.__bhLeave)X.classList.add('bhz-cut');if(push)r.history.push(u.pathname+u.search+u.hash);cur=k;
+await until(()=>kind(new URL(location.href))===k,4000);
+if(js){if(me!==n)return;window.__bhLeave&&window.__bhLeave();window.__bhHome=0;const s=D.createElement('script');s.textContent=js;D.head.append(s);s.remove()}
+else{const id=k.slice(1);await until(()=>r.state.status==='idle'&&D.querySelector('[id^="product-'+id+'"]')&&X.classList.contains('bh-on')&&!X.classList.contains('bh-w')&&(!X.classList.contains('bh-toy')||D.querySelector('.bh .khero')),6000).catch(()=>{});if(me!==n)return;window.__bhLeave&&window.__bhLeave()}
+if(push&&!u.hash)scrollTo({top:0,behavior:'instant'});X.classList.remove('bhz-nav','bhz-cut')}catch(e){console.warn('bh nav',e);location.href=u.href}};
+window.__bhNav=go;
+const link=e=>{const a=e.target.closest&&e.target.closest('.bhz a[href],.bh a[href]');if(!a||a.target==='_blank'||a.hasAttribute('download')||!window.__TSR_ROUTER__||!window.__TSR_ROUTER__.history)return;const h=a.getAttribute('href');if(h[0]==='#')return;const u=new URL(h,location.href);return kind(u)&&u};
+window.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const u=link(e);if(!u)return;e.preventDefault();e.stopPropagation();const m=e.target.closest('details.mn,.mn');if(m&&'open'in m)m.open=false;if(kind(u)===cur&&!u.hash)return scrollTo({top:0,behavior:'smooth'});go(u,1)},true);
+/* تجهيز الصفحة من أول لمسة */
+['pointerover','touchstart'].forEach(t=>window.addEventListener(t,e=>{const u=link(e),k=u&&kind(u);if(k&&!/^p\d/.test(k)&&k!==cur)code(k).catch(()=>{})},{capture:true,passive:true}));
+window.addEventListener('popstate',()=>setTimeout(()=>{const u=new URL(location.href),k=kind(u);if(k===cur)return;if(k)go(u,0);else{n++;cur=k;window.__bhLeave&&window.__bhLeave()}}))})();
 /* صفحات الهبوط في سلة ما تشغّل كود المتجر المخصص، فالتجربة المخفية تعرض صفحات الأقسام من رابط الرئيسية: ?bhp=visit|exp|studio|occ|corp|school|rent */
 {const bp=new URLSearchParams(location.search).get('bhp');if(!window.__bhHome&&/^\/(ar\/?)?$/.test(location.pathname)&&/^(visit|exp|studio|occ|corp|school|rent)$/.test(bp)){window.__bhHome=1;fetch('https://raw.githubusercontent.com/ahmedeltayar22-gif/beehive-assets/refs/heads/claude/project-thread-vn741e/salla-layer/home/'+bp+'.js').then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{window.__bhHome=0;const s=document.createElement('script');s.textContent=t;document.head.append(s)}).catch(e=>console.warn('bh page',e))}}
 /* Prepared by Ahmed Mostafa El-Tayar · Performance Marketing & Growth
@@ -7,7 +26,7 @@ const D=document,R=D.documentElement,HTML="<main class=\"home h2\" id=\"home\"><
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),price=v=>ar(Math.abs(v-Math.round(v))<.02?Math.round(v):v)+' ر.س';
 const box=(h,c)=>{const e=D.createElement('div');e.className='bhz '+c;e.dir='rtl';e.innerHTML='<div class="js bhb h1x b2 s2 m3 w4">'+h+'</div>';return e};
 /* سلة تبني الصفحة بـ React: ننتظر لحد ما تخلص، ثم نضيف تصميمنا جنب محتواها ونخفيه بدون ما نحذف منه شي */
-const hide=D.createElement('style');hide.textContent='.bhz-wait :is(.app-inner,main.min-h-screen){visibility:hidden!important}';D.head.append(hide);R.classList.add('bhz-wait');const show=()=>R.classList.remove('bhz-wait','bh-w');setTimeout(show,5000);
+const hide=D.createElement('style');hide.textContent='.bhz-wait :is(.app-inner,main.min-h-screen){visibility:hidden!important}';D.head.append(hide);R.classList.add('bhz-wait');let gone=0;const show=()=>gone||R.classList.remove('bhz-wait','bh-w');setTimeout(show,5000);
 let H,M,F,css,old,ok=0;
 const mute=v=>old&&old.querySelectorAll('style').forEach(s=>s.media=v);
 /* الرئيسية فيها main-content، وصفحات الهبوط main لوحدها */
@@ -15,9 +34,11 @@ const find=()=>D.getElementById('main-content')||D.querySelector('main.min-h-scr
 const place=()=>{const o=find(),app=o&&o.parentElement;if(!app||!o)return;if(o!==old||[...o.querySelectorAll('style')].some(s=>s.media!=='not all')){old=o;o.classList.add('bhz-old');mute('not all')}if(H.parentNode!==app)app.prepend(H);if(M.parentNode!==app)o.before(M);if(F.parentNode!==app)app.append(F)};
 const start=()=>{const o=find(),app=o&&o.parentElement;if(!app||!o||!window.salla||![o,o.parentElement!==D.body&&o.parentElement,o.firstElementChild].filter(Boolean).every(e=>Object.keys(e).some(k=>k.startsWith('__react'))))return 0;
 try{css=D.createElement('style');css.textContent=CSS;D.head.append(css);H=box(HEAD,'bhz-h');M=box(HTML,'bhz-m');F=box(FOOT,'bhz-f');place();R.classList.add('bhz-on');ok=1;
-cart(H);links();sign();setInterval(sign,30000);page();lines();if(M.querySelector('[data-s],[data-id]'))sales().catch(e=>console.warn('bh prices',e));
+cart(H);links();sign();const sg=setInterval(sign,30000);page();lines();if(M.querySelector('[data-s],[data-id]'))sales().catch(e=>console.warn('bh prices',e));
 /* لو سلة أعادت رسم الصفحة نرجّع تصميمنا مكانه */
-let w=0;new MutationObserver(()=>{if(ok&&!w)w=requestAnimationFrame(()=>{w=0;place()})}).observe(D.body,{childList:true,subtree:true})}
+let w=0;const mo=new MutationObserver(()=>{if(ok&&!w)w=requestAnimationFrame(()=>{w=0;ok&&place()})});mo.observe(D.body,{childList:true,subtree:true});
+/* ينظّف تصميم هذي الصفحة لما ينتقل الزائر لغيرها بدون تحميل */
+window.__bhLeave=()=>{ok=0;gone=1;mo.disconnect();clearInterval(sg);mute('');old&&old.classList.remove('bhz-old');[H,M,F,css,hide].forEach(x=>x&&x.remove());R.classList.remove('bhz-on','bhz-wait');window.__bhLeave=null}}
 catch(e){console.warn('bh home off',e);ok=0;mute('');old&&old.classList.remove('bhz-old');[H,M,F,css].forEach(x=>x&&x.remove());R.classList.remove('bhz-on')}
 show();return 1};
 const cart=h=>{const b=h.querySelector('.cic b'),set=n=>{n=+n||0;b.hidden=!n;b.textContent=ar(n)};try{set(salla.storage.get('cart.summary.count')||(salla.storage.get('cart.summary')||{}).count);salla.cart.event.onUpdated(r=>set((r.data&&(r.data.count||r.data.items_count))||r.count||0))}catch(e){}h.querySelector('.cic').onclick=()=>location.href='/ar/cart'};
@@ -65,4 +86,4 @@ w.addEventListener('pointermove',e=>{if(!down)return;w.scrollLeft=down.s-(e.clie
 for(const e of['pointerup','pointercancel'])w.addEventListener(e,()=>{down=null;w.classList.remove('dr');wait()});
 b.onclick=()=>{off=!off;hold=0;paint()};paint();
 };
-if(!start()){const t=setInterval(()=>{if(start())clearInterval(t)},50);setTimeout(()=>{clearInterval(t);show()},15000)}})();
+if(!start()){const t=setInterval(()=>{if(gone||start())clearInterval(t)},50);setTimeout(()=>{clearInterval(t);show()},15000)}})();
