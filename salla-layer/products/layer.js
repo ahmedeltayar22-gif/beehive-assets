@@ -8,6 +8,8 @@ const pid=()=>(decodeURI(location.pathname).match(/\/p(\d+)\/?$/)||[])[1];
 let now='',ob;
 const clean=()=>{ob&&ob.disconnect();D.querySelectorAll('.bh').forEach(e=>e.remove());D.documentElement.classList.remove('bh-on','bh-toy','bh-native');now=''};
 const wrap=(h,c)=>{const e=D.createElement('div');e.className='bh '+c;e.dir='rtl';e.innerHTML='<div class="js bhb h1x b2 s2 m3 w4"><main class="pg pr4 kit vb vc vd" id="'+c+'">'+h+'</main></div>';return e};
+/* روابط داخل نفس الصفحة: سلة تلتقطها وتسجّل زيارة ومشاهدة منتج زيادة. نشيل الرابط لحظة الضغطة ونرجّعه */
+window.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.bh a[href^="#"]');if(!a)return;const h=a.getAttribute('href');a.dataset.h0=h;a.removeAttribute('href');setTimeout(()=>a.setAttribute('href',h));if(!a.onclick&&h.length>1){const t=D.querySelector('.bh '+h);t&&t.scrollIntoView({behavior:'smooth'})}},true);
 /* قراءة مواعيد سلة. أي صيغة غير معروفة ترجع null وتظهر قائمة سلة نفسها */
 const read=s=>{const O=[...s.options].filter(o=>o.value).map(o=>{const x=o.text.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),m=x.match(/(\d{1,2})\s*-\s*(\d{1,2})\s*-\s*(\d{4})/);if(!m)return;const t=x.slice(m.index+m[0].length).match(/(AM|PM)?\s*(\d{1,2})(?::(\d+))?\s*(AM|PM|صباح\S*|مساء\S*)?\s*-\s*(\d{1,2})(?::(\d+))?\s*\)?\s*(AM|PM|صباح|مساء)/i);if(!t)return;
 const pm=z=>/pm|مساء/i.test(z),e=pm(t[7]),z=t[1]||t[4],p=z?pm(z):+t[2]%12>+t[5]%12&&+t[5]===12?!e:e;let a=[+t[2],+(t[3]||0),p],b=[+t[5],+(t[6]||0),e];const mn=k=>(k[0]%12+(k[2]?12:0))*60+k[1];/* سلة فيها موعد مكتوب بالعكس (9-7) */if(mn(a)>mn(b)&&p===e)[a,b]=[b,a];if(mn(a)>=mn(b))return;
